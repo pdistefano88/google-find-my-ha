@@ -2,9 +2,9 @@
 #  GoogleFindMyTools - A set of tools to interact with the Google Find My API
 #  Copyright © 2024 Leon Böttger. All rights reserved.
 #
-from google_find_my_ha.proto_decoders import common_pb2
-from google_find_my_ha.proto_decoders import device_update_pb2
+from google_find_my_ha.proto_decoders import common_pb2, device_update_pb2
 from google_find_my_ha.spot_api.spot_request import spot_request
+
 
 def get_eid_info():
     get_eid_info_for_e2ee_devices_request = common_pb2.GetEidInfoForE2eeDevicesRequest()

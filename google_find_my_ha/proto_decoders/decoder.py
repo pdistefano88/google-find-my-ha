@@ -9,7 +9,10 @@ import datetime
 import pytz
 from google.protobuf import text_format
 
-from google_find_my_ha.proto_decoders import device_update_pb2, location_reports_upload_pb2
+from google_find_my_ha.proto_decoders import (
+    device_update_pb2,
+    location_reports_upload_pb2,
+)
 
 
 # Custom message formatter to print the Protobuf byte fields as hex strings

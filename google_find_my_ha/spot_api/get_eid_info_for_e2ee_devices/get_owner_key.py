@@ -7,7 +7,10 @@ from binascii import unhexlify
 from google_find_my_ha.auth.token_cache import get_cached_value_or_set
 from google_find_my_ha.key_backup.cloud_key_decryptor import decrypt_owner_key
 from google_find_my_ha.key_backup.shared_key_retrieval import get_shared_key
-from google_find_my_ha.spot_api.get_eid_info_for_e2ee_devices.get_eid_info_request import get_eid_info
+from google_find_my_ha.spot_api.get_eid_info_for_e2ee_devices.get_eid_info_request import (
+    get_eid_info,
+)
+
 
 def _retrieve_owner_key() -> str:
     eid_info = get_eid_info()

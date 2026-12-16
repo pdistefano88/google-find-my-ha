@@ -1,10 +1,13 @@
-from google_find_my_ha.proto_decoders import common_pb2 as _common_pb2
-from google.protobuf.internal import containers as _containers
-from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
+from collections.abc import Iterable as _Iterable
+from collections.abc import Mapping as _Mapping
+from typing import ClassVar as _ClassVar
+
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
-from typing import ClassVar as _ClassVar, Iterable as _Iterable, Mapping as _Mapping, Optional as _Optional, \
-    Union as _Union
+from google.protobuf.internal import containers as _containers
+from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
+
+from google_find_my_ha.proto_decoders import common_pb2 as _common_pb2
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -126,8 +129,7 @@ class GetEidInfoForE2eeDevicesResponse(_message.Message):
     ENCRYPTEDOWNERKEYANDMETADATA_FIELD_NUMBER: _ClassVar[int]
     encryptedOwnerKeyAndMetadata: EncryptedOwnerKeyAndMetadata
 
-    def __init__(self, encryptedOwnerKeyAndMetadata: _Optional[
-        _Union[EncryptedOwnerKeyAndMetadata, _Mapping]] = ...) -> None: ...
+    def __init__(self, encryptedOwnerKeyAndMetadata: EncryptedOwnerKeyAndMetadata | _Mapping | None = ...) -> None: ...
 
 
 class EncryptedOwnerKeyAndMetadata(_message.Message):
@@ -139,8 +141,8 @@ class EncryptedOwnerKeyAndMetadata(_message.Message):
     ownerKeyVersion: int
     securityDomain: str
 
-    def __init__(self, encryptedOwnerKey: _Optional[bytes] = ..., ownerKeyVersion: _Optional[int] = ...,
-                 securityDomain: _Optional[str] = ...) -> None: ...
+    def __init__(self, encryptedOwnerKey: bytes | None = ..., ownerKeyVersion: int | None = ...,
+                 securityDomain: str | None = ...) -> None: ...
 
 
 class DevicesList(_message.Message):
@@ -148,7 +150,7 @@ class DevicesList(_message.Message):
     DEVICEMETADATA_FIELD_NUMBER: _ClassVar[int]
     deviceMetadata: _containers.RepeatedCompositeFieldContainer[DeviceMetadata]
 
-    def __init__(self, deviceMetadata: _Optional[_Iterable[_Union[DeviceMetadata, _Mapping]]] = ...) -> None: ...
+    def __init__(self, deviceMetadata: _Iterable[DeviceMetadata | _Mapping] | None = ...) -> None: ...
 
 
 class DevicesListRequest(_message.Message):
@@ -157,21 +159,21 @@ class DevicesListRequest(_message.Message):
     deviceListRequestPayload: DevicesListRequestPayload
 
     def __init__(self,
-                 deviceListRequestPayload: _Optional[_Union[DevicesListRequestPayload, _Mapping]] = ...) -> None: ...
+                 deviceListRequestPayload: DevicesListRequestPayload | _Mapping | None = ...) -> None: ...
 
 
 class DevicesListRequestPayload(_message.Message):
-    __slots__ = ("type", "id")
+    __slots__ = ("id", "type")
     TYPE_FIELD_NUMBER: _ClassVar[int]
     ID_FIELD_NUMBER: _ClassVar[int]
     type: DeviceType
     id: str
 
-    def __init__(self, type: _Optional[_Union[DeviceType, str]] = ..., id: _Optional[str] = ...) -> None: ...
+    def __init__(self, type: DeviceType | str | None = ..., id: str | None = ...) -> None: ...
 
 
 class ExecuteActionRequest(_message.Message):
-    __slots__ = ("scope", "action", "requestMetadata")
+    __slots__ = ("action", "requestMetadata", "scope")
     SCOPE_FIELD_NUMBER: _ClassVar[int]
     ACTION_FIELD_NUMBER: _ClassVar[int]
     REQUESTMETADATA_FIELD_NUMBER: _ClassVar[int]
@@ -179,13 +181,13 @@ class ExecuteActionRequest(_message.Message):
     action: ExecuteActionType
     requestMetadata: ExecuteActionRequestMetadata
 
-    def __init__(self, scope: _Optional[_Union[ExecuteActionScope, _Mapping]] = ...,
-                 action: _Optional[_Union[ExecuteActionType, _Mapping]] = ...,
-                 requestMetadata: _Optional[_Union[ExecuteActionRequestMetadata, _Mapping]] = ...) -> None: ...
+    def __init__(self, scope: ExecuteActionScope | _Mapping | None = ...,
+                 action: ExecuteActionType | _Mapping | None = ...,
+                 requestMetadata: ExecuteActionRequestMetadata | _Mapping | None = ...) -> None: ...
 
 
 class ExecuteActionRequestMetadata(_message.Message):
-    __slots__ = ("type", "requestUuid", "fmdClientUuid", "gcmRegistrationId", "unknown")
+    __slots__ = ("fmdClientUuid", "gcmRegistrationId", "requestUuid", "type", "unknown")
     TYPE_FIELD_NUMBER: _ClassVar[int]
     REQUESTUUID_FIELD_NUMBER: _ClassVar[int]
     FMDCLIENTUUID_FIELD_NUMBER: _ClassVar[int]
@@ -197,9 +199,9 @@ class ExecuteActionRequestMetadata(_message.Message):
     gcmRegistrationId: GcmCloudMessagingIdProtobuf
     unknown: bool
 
-    def __init__(self, type: _Optional[_Union[DeviceType, str]] = ..., requestUuid: _Optional[str] = ...,
-                 fmdClientUuid: _Optional[str] = ...,
-                 gcmRegistrationId: _Optional[_Union[GcmCloudMessagingIdProtobuf, _Mapping]] = ...,
+    def __init__(self, type: DeviceType | str | None = ..., requestUuid: str | None = ...,
+                 fmdClientUuid: str | None = ...,
+                 gcmRegistrationId: GcmCloudMessagingIdProtobuf | _Mapping | None = ...,
                  unknown: bool = ...) -> None: ...
 
 
@@ -208,7 +210,7 @@ class GcmCloudMessagingIdProtobuf(_message.Message):
     ID_FIELD_NUMBER: _ClassVar[int]
     id: str
 
-    def __init__(self, id: _Optional[str] = ...) -> None: ...
+    def __init__(self, id: str | None = ...) -> None: ...
 
 
 class ExecuteActionType(_message.Message):
@@ -220,20 +222,20 @@ class ExecuteActionType(_message.Message):
     startSound: ExecuteActionSoundType
     stopSound: ExecuteActionSoundType
 
-    def __init__(self, locateTracker: _Optional[_Union[ExecuteActionLocateTrackerType, _Mapping]] = ...,
-                 startSound: _Optional[_Union[ExecuteActionSoundType, _Mapping]] = ...,
-                 stopSound: _Optional[_Union[ExecuteActionSoundType, _Mapping]] = ...) -> None: ...
+    def __init__(self, locateTracker: ExecuteActionLocateTrackerType | _Mapping | None = ...,
+                 startSound: ExecuteActionSoundType | _Mapping | None = ...,
+                 stopSound: ExecuteActionSoundType | _Mapping | None = ...) -> None: ...
 
 
 class ExecuteActionLocateTrackerType(_message.Message):
-    __slots__ = ("lastHighTrafficEnablingTime", "contributorType")
+    __slots__ = ("contributorType", "lastHighTrafficEnablingTime")
     LASTHIGHTRAFFICENABLINGTIME_FIELD_NUMBER: _ClassVar[int]
     CONTRIBUTORTYPE_FIELD_NUMBER: _ClassVar[int]
     lastHighTrafficEnablingTime: _common_pb2.Time
     contributorType: SpotContributorType
 
-    def __init__(self, lastHighTrafficEnablingTime: _Optional[_Union[_common_pb2.Time, _Mapping]] = ...,
-                 contributorType: _Optional[_Union[SpotContributorType, str]] = ...) -> None: ...
+    def __init__(self, lastHighTrafficEnablingTime: _common_pb2.Time | _Mapping | None = ...,
+                 contributorType: SpotContributorType | str | None = ...) -> None: ...
 
 
 class ExecuteActionSoundType(_message.Message):
@@ -241,18 +243,18 @@ class ExecuteActionSoundType(_message.Message):
     COMPONENT_FIELD_NUMBER: _ClassVar[int]
     component: DeviceComponent
 
-    def __init__(self, component: _Optional[_Union[DeviceComponent, str]] = ...) -> None: ...
+    def __init__(self, component: DeviceComponent | str | None = ...) -> None: ...
 
 
 class ExecuteActionScope(_message.Message):
-    __slots__ = ("type", "device")
+    __slots__ = ("device", "type")
     TYPE_FIELD_NUMBER: _ClassVar[int]
     DEVICE_FIELD_NUMBER: _ClassVar[int]
     type: DeviceType
     device: ExecuteActionDeviceIdentifier
 
-    def __init__(self, type: _Optional[_Union[DeviceType, str]] = ...,
-                 device: _Optional[_Union[ExecuteActionDeviceIdentifier, _Mapping]] = ...) -> None: ...
+    def __init__(self, type: DeviceType | str | None = ...,
+                 device: ExecuteActionDeviceIdentifier | _Mapping | None = ...) -> None: ...
 
 
 class ExecuteActionDeviceIdentifier(_message.Message):
@@ -260,11 +262,11 @@ class ExecuteActionDeviceIdentifier(_message.Message):
     CANONICID_FIELD_NUMBER: _ClassVar[int]
     canonicId: CanonicId
 
-    def __init__(self, canonicId: _Optional[_Union[CanonicId, _Mapping]] = ...) -> None: ...
+    def __init__(self, canonicId: CanonicId | _Mapping | None = ...) -> None: ...
 
 
 class DeviceUpdate(_message.Message):
-    __slots__ = ("fcmMetadata", "deviceMetadata", "requestMetadata")
+    __slots__ = ("deviceMetadata", "fcmMetadata", "requestMetadata")
     FCMMETADATA_FIELD_NUMBER: _ClassVar[int]
     DEVICEMETADATA_FIELD_NUMBER: _ClassVar[int]
     REQUESTMETADATA_FIELD_NUMBER: _ClassVar[int]
@@ -272,13 +274,13 @@ class DeviceUpdate(_message.Message):
     deviceMetadata: DeviceMetadata
     requestMetadata: RequestMetadata
 
-    def __init__(self, fcmMetadata: _Optional[_Union[ExecuteActionRequestMetadata, _Mapping]] = ...,
-                 deviceMetadata: _Optional[_Union[DeviceMetadata, _Mapping]] = ...,
-                 requestMetadata: _Optional[_Union[RequestMetadata, _Mapping]] = ...) -> None: ...
+    def __init__(self, fcmMetadata: ExecuteActionRequestMetadata | _Mapping | None = ...,
+                 deviceMetadata: DeviceMetadata | _Mapping | None = ...,
+                 requestMetadata: RequestMetadata | _Mapping | None = ...) -> None: ...
 
 
 class DeviceMetadata(_message.Message):
-    __slots__ = ("identifierInformation", "information", "userDefinedDeviceName", "imageInformation")
+    __slots__ = ("identifierInformation", "imageInformation", "information", "userDefinedDeviceName")
     IDENTIFIERINFORMATION_FIELD_NUMBER: _ClassVar[int]
     INFORMATION_FIELD_NUMBER: _ClassVar[int]
     USERDEFINEDDEVICENAME_FIELD_NUMBER: _ClassVar[int]
@@ -288,10 +290,10 @@ class DeviceMetadata(_message.Message):
     userDefinedDeviceName: str
     imageInformation: ImageInformation
 
-    def __init__(self, identifierInformation: _Optional[_Union[IdentitfierInformation, _Mapping]] = ...,
-                 information: _Optional[_Union[DeviceInformation, _Mapping]] = ...,
-                 userDefinedDeviceName: _Optional[str] = ...,
-                 imageInformation: _Optional[_Union[ImageInformation, _Mapping]] = ...) -> None: ...
+    def __init__(self, identifierInformation: IdentitfierInformation | _Mapping | None = ...,
+                 information: DeviceInformation | _Mapping | None = ...,
+                 userDefinedDeviceName: str | None = ...,
+                 imageInformation: ImageInformation | _Mapping | None = ...) -> None: ...
 
 
 class ImageInformation(_message.Message):
@@ -299,11 +301,11 @@ class ImageInformation(_message.Message):
     IMAGEURL_FIELD_NUMBER: _ClassVar[int]
     imageUrl: str
 
-    def __init__(self, imageUrl: _Optional[str] = ...) -> None: ...
+    def __init__(self, imageUrl: str | None = ...) -> None: ...
 
 
 class IdentitfierInformation(_message.Message):
-    __slots__ = ("phoneInformation", "type", "canonicIds")
+    __slots__ = ("canonicIds", "phoneInformation", "type")
     PHONEINFORMATION_FIELD_NUMBER: _ClassVar[int]
     TYPE_FIELD_NUMBER: _ClassVar[int]
     CANONICIDS_FIELD_NUMBER: _ClassVar[int]
@@ -311,9 +313,9 @@ class IdentitfierInformation(_message.Message):
     type: IdentifierInformationType
     canonicIds: CanonicIds
 
-    def __init__(self, phoneInformation: _Optional[_Union[PhoneInformation, _Mapping]] = ...,
-                 type: _Optional[_Union[IdentifierInformationType, str]] = ...,
-                 canonicIds: _Optional[_Union[CanonicIds, _Mapping]] = ...) -> None: ...
+    def __init__(self, phoneInformation: PhoneInformation | _Mapping | None = ...,
+                 type: IdentifierInformationType | str | None = ...,
+                 canonicIds: CanonicIds | _Mapping | None = ...) -> None: ...
 
 
 class PhoneInformation(_message.Message):
@@ -321,7 +323,7 @@ class PhoneInformation(_message.Message):
     CANONICIDS_FIELD_NUMBER: _ClassVar[int]
     canonicIds: CanonicIds
 
-    def __init__(self, canonicIds: _Optional[_Union[CanonicIds, _Mapping]] = ...) -> None: ...
+    def __init__(self, canonicIds: CanonicIds | _Mapping | None = ...) -> None: ...
 
 
 class CanonicIds(_message.Message):
@@ -329,7 +331,7 @@ class CanonicIds(_message.Message):
     CANONICID_FIELD_NUMBER: _ClassVar[int]
     canonicId: _containers.RepeatedCompositeFieldContainer[CanonicId]
 
-    def __init__(self, canonicId: _Optional[_Iterable[_Union[CanonicId, _Mapping]]] = ...) -> None: ...
+    def __init__(self, canonicId: _Iterable[CanonicId | _Mapping] | None = ...) -> None: ...
 
 
 class CanonicId(_message.Message):
@@ -337,11 +339,11 @@ class CanonicId(_message.Message):
     ID_FIELD_NUMBER: _ClassVar[int]
     id: str
 
-    def __init__(self, id: _Optional[str] = ...) -> None: ...
+    def __init__(self, id: str | None = ...) -> None: ...
 
 
 class DeviceInformation(_message.Message):
-    __slots__ = ("deviceRegistration", "locationInformation", "accessInformation")
+    __slots__ = ("accessInformation", "deviceRegistration", "locationInformation")
     DEVICEREGISTRATION_FIELD_NUMBER: _ClassVar[int]
     LOCATIONINFORMATION_FIELD_NUMBER: _ClassVar[int]
     ACCESSINFORMATION_FIELD_NUMBER: _ClassVar[int]
@@ -349,9 +351,9 @@ class DeviceInformation(_message.Message):
     locationInformation: LocationInformation
     accessInformation: _containers.RepeatedCompositeFieldContainer[AccessInformation]
 
-    def __init__(self, deviceRegistration: _Optional[_Union[DeviceRegistration, _Mapping]] = ...,
-                 locationInformation: _Optional[_Union[LocationInformation, _Mapping]] = ...,
-                 accessInformation: _Optional[_Iterable[_Union[AccessInformation, _Mapping]]] = ...) -> None: ...
+    def __init__(self, deviceRegistration: DeviceRegistration | _Mapping | None = ...,
+                 locationInformation: LocationInformation | _Mapping | None = ...,
+                 accessInformation: _Iterable[AccessInformation | _Mapping] | None = ...) -> None: ...
 
 
 class DeviceTypeInformation(_message.Message):
@@ -359,12 +361,18 @@ class DeviceTypeInformation(_message.Message):
     DEVICETYPE_FIELD_NUMBER: _ClassVar[int]
     deviceType: SpotDeviceType
 
-    def __init__(self, deviceType: _Optional[_Union[SpotDeviceType, str]] = ...) -> None: ...
+    def __init__(self, deviceType: SpotDeviceType | str | None = ...) -> None: ...
 
 
 class DeviceRegistration(_message.Message):
-    __slots__ = ("deviceTypeInformation", "encryptedUserSecrets", "manufacturer", "fastPairModelId", "pairDate",
-                 "model")
+    __slots__ = (
+        "deviceTypeInformation",
+        "encryptedUserSecrets",
+        "fastPairModelId",
+        "manufacturer",
+        "model",
+        "pairDate",
+    )
     DEVICETYPEINFORMATION_FIELD_NUMBER: _ClassVar[int]
     ENCRYPTEDUSERSECRETS_FIELD_NUMBER: _ClassVar[int]
     MANUFACTURER_FIELD_NUMBER: _ClassVar[int]
@@ -378,15 +386,20 @@ class DeviceRegistration(_message.Message):
     pairDate: int
     model: str
 
-    def __init__(self, deviceTypeInformation: _Optional[_Union[DeviceTypeInformation, _Mapping]] = ...,
-                 encryptedUserSecrets: _Optional[_Union[EncryptedUserSecrets, _Mapping]] = ...,
-                 manufacturer: _Optional[str] = ..., fastPairModelId: _Optional[str] = ...,
-                 pairDate: _Optional[int] = ..., model: _Optional[str] = ...) -> None: ...
+    def __init__(self, deviceTypeInformation: DeviceTypeInformation | _Mapping | None = ...,
+                 encryptedUserSecrets: EncryptedUserSecrets | _Mapping | None = ...,
+                 manufacturer: str | None = ..., fastPairModelId: str | None = ...,
+                 pairDate: int | None = ..., model: str | None = ...) -> None: ...
 
 
 class EncryptedUserSecrets(_message.Message):
-    __slots__ = ("encryptedIdentityKey", "ownerKeyVersion", "encryptedAccountKey", "creationDate",
-                 "encryptedSha256AccountKeyPublicAddress")
+    __slots__ = (
+        "creationDate",
+        "encryptedAccountKey",
+        "encryptedIdentityKey",
+        "encryptedSha256AccountKeyPublicAddress",
+        "ownerKeyVersion",
+    )
     ENCRYPTEDIDENTITYKEY_FIELD_NUMBER: _ClassVar[int]
     OWNERKEYVERSION_FIELD_NUMBER: _ClassVar[int]
     ENCRYPTEDACCOUNTKEY_FIELD_NUMBER: _ClassVar[int]
@@ -398,10 +411,10 @@ class EncryptedUserSecrets(_message.Message):
     creationDate: _common_pb2.Time
     encryptedSha256AccountKeyPublicAddress: bytes
 
-    def __init__(self, encryptedIdentityKey: _Optional[bytes] = ..., ownerKeyVersion: _Optional[int] = ...,
-                 encryptedAccountKey: _Optional[bytes] = ...,
-                 creationDate: _Optional[_Union[_common_pb2.Time, _Mapping]] = ...,
-                 encryptedSha256AccountKeyPublicAddress: _Optional[bytes] = ...) -> None: ...
+    def __init__(self, encryptedIdentityKey: bytes | None = ..., ownerKeyVersion: int | None = ...,
+                 encryptedAccountKey: bytes | None = ...,
+                 creationDate: _common_pb2.Time | _Mapping | None = ...,
+                 encryptedSha256AccountKeyPublicAddress: bytes | None = ...) -> None: ...
 
 
 class LocationInformation(_message.Message):
@@ -409,7 +422,7 @@ class LocationInformation(_message.Message):
     REPORTS_FIELD_NUMBER: _ClassVar[int]
     reports: LocationsAndTimestampsWrapper
 
-    def __init__(self, reports: _Optional[_Union[LocationsAndTimestampsWrapper, _Mapping]] = ...) -> None: ...
+    def __init__(self, reports: LocationsAndTimestampsWrapper | _Mapping | None = ...) -> None: ...
 
 
 class LocationsAndTimestampsWrapper(_message.Message):
@@ -417,13 +430,17 @@ class LocationsAndTimestampsWrapper(_message.Message):
     RECENTLOCATIONANDNETWORKLOCATIONS_FIELD_NUMBER: _ClassVar[int]
     recentLocationAndNetworkLocations: RecentLocationAndNetworkLocations
 
-    def __init__(self, recentLocationAndNetworkLocations: _Optional[
-        _Union[RecentLocationAndNetworkLocations, _Mapping]] = ...) -> None: ...
+    def __init__(self, recentLocationAndNetworkLocations: RecentLocationAndNetworkLocations | _Mapping | None = ...) -> None: ...
 
 
 class RecentLocationAndNetworkLocations(_message.Message):
-    __slots__ = ("recentLocation", "recentLocationTimestamp", "networkLocations", "networkLocationTimestamps",
-                 "minLocationsNeededForAggregation")
+    __slots__ = (
+        "minLocationsNeededForAggregation",
+        "networkLocationTimestamps",
+        "networkLocations",
+        "recentLocation",
+        "recentLocationTimestamp",
+    )
     RECENTLOCATION_FIELD_NUMBER: _ClassVar[int]
     RECENTLOCATIONTIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     NETWORKLOCATIONS_FIELD_NUMBER: _ClassVar[int]
@@ -435,11 +452,11 @@ class RecentLocationAndNetworkLocations(_message.Message):
     networkLocationTimestamps: _containers.RepeatedCompositeFieldContainer[_common_pb2.Time]
     minLocationsNeededForAggregation: int
 
-    def __init__(self, recentLocation: _Optional[_Union[_common_pb2.LocationReport, _Mapping]] = ...,
-                 recentLocationTimestamp: _Optional[_Union[_common_pb2.Time, _Mapping]] = ...,
-                 networkLocations: _Optional[_Iterable[_Union[_common_pb2.LocationReport, _Mapping]]] = ...,
-                 networkLocationTimestamps: _Optional[_Iterable[_Union[_common_pb2.Time, _Mapping]]] = ...,
-                 minLocationsNeededForAggregation: _Optional[int] = ...) -> None: ...
+    def __init__(self, recentLocation: _common_pb2.LocationReport | _Mapping | None = ...,
+                 recentLocationTimestamp: _common_pb2.Time | _Mapping | None = ...,
+                 networkLocations: _Iterable[_common_pb2.LocationReport | _Mapping] | None = ...,
+                 networkLocationTimestamps: _Iterable[_common_pb2.Time | _Mapping] | None = ...,
+                 minLocationsNeededForAggregation: int | None = ...) -> None: ...
 
 
 class AccessInformation(_message.Message):
@@ -453,7 +470,7 @@ class AccessInformation(_message.Message):
     isOwner: bool
     thisAccount: bool
 
-    def __init__(self, email: _Optional[str] = ..., hasAccess: bool = ..., isOwner: bool = ...,
+    def __init__(self, email: str | None = ..., hasAccess: bool = ..., isOwner: bool = ...,
                  thisAccount: bool = ...) -> None: ...
 
 
@@ -462,7 +479,7 @@ class RequestMetadata(_message.Message):
     RESPONSETIME_FIELD_NUMBER: _ClassVar[int]
     responseTime: _common_pb2.Time
 
-    def __init__(self, responseTime: _Optional[_Union[_common_pb2.Time, _Mapping]] = ...) -> None: ...
+    def __init__(self, responseTime: _common_pb2.Time | _Mapping | None = ...) -> None: ...
 
 
 class EncryptionUnlockRequestExtras(_message.Message):
@@ -474,9 +491,9 @@ class EncryptionUnlockRequestExtras(_message.Message):
     securityDomain: SecurityDomain
     sessionId: str
 
-    def __init__(self, operation: _Optional[int] = ...,
-                 securityDomain: _Optional[_Union[SecurityDomain, _Mapping]] = ...,
-                 sessionId: _Optional[str] = ...) -> None: ...
+    def __init__(self, operation: int | None = ...,
+                 securityDomain: SecurityDomain | _Mapping | None = ...,
+                 sessionId: str | None = ...) -> None: ...
 
 
 class SecurityDomain(_message.Message):
@@ -486,11 +503,11 @@ class SecurityDomain(_message.Message):
     name: str
     unknown: int
 
-    def __init__(self, name: _Optional[str] = ..., unknown: _Optional[int] = ...) -> None: ...
+    def __init__(self, name: str | None = ..., unknown: int | None = ...) -> None: ...
 
 
 class Location(_message.Message):
-    __slots__ = ("latitude", "longitude", "altitude")
+    __slots__ = ("altitude", "latitude", "longitude")
     LATITUDE_FIELD_NUMBER: _ClassVar[int]
     LONGITUDE_FIELD_NUMBER: _ClassVar[int]
     ALTITUDE_FIELD_NUMBER: _ClassVar[int]
@@ -498,13 +515,22 @@ class Location(_message.Message):
     longitude: int
     altitude: int
 
-    def __init__(self, latitude: _Optional[int] = ..., longitude: _Optional[int] = ...,
-                 altitude: _Optional[int] = ...) -> None: ...
+    def __init__(self, latitude: int | None = ..., longitude: int | None = ...,
+                 altitude: int | None = ...) -> None: ...
 
 
 class RegisterBleDeviceRequest(_message.Message):
-    __slots__ = ("fastPairModelId", "description", "capabilities", "e2eePublicKeyRegistration", "manufacturerName",
-                 "ringKey", "recoveryKey", "unwantedTrackingKey", "modelName")
+    __slots__ = (
+        "capabilities",
+        "description",
+        "e2eePublicKeyRegistration",
+        "fastPairModelId",
+        "manufacturerName",
+        "modelName",
+        "recoveryKey",
+        "ringKey",
+        "unwantedTrackingKey",
+    )
     FASTPAIRMODELID_FIELD_NUMBER: _ClassVar[int]
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
     CAPABILITIES_FIELD_NUMBER: _ClassVar[int]
@@ -524,17 +550,17 @@ class RegisterBleDeviceRequest(_message.Message):
     unwantedTrackingKey: bytes
     modelName: str
 
-    def __init__(self, fastPairModelId: _Optional[str] = ...,
-                 description: _Optional[_Union[DeviceDescription, _Mapping]] = ...,
-                 capabilities: _Optional[_Union[DeviceCapabilities, _Mapping]] = ...,
-                 e2eePublicKeyRegistration: _Optional[_Union[E2EEPublicKeyRegistration, _Mapping]] = ...,
-                 manufacturerName: _Optional[str] = ..., ringKey: _Optional[bytes] = ...,
-                 recoveryKey: _Optional[bytes] = ..., unwantedTrackingKey: _Optional[bytes] = ...,
-                 modelName: _Optional[str] = ...) -> None: ...
+    def __init__(self, fastPairModelId: str | None = ...,
+                 description: DeviceDescription | _Mapping | None = ...,
+                 capabilities: DeviceCapabilities | _Mapping | None = ...,
+                 e2eePublicKeyRegistration: E2EEPublicKeyRegistration | _Mapping | None = ...,
+                 manufacturerName: str | None = ..., ringKey: bytes | None = ...,
+                 recoveryKey: bytes | None = ..., unwantedTrackingKey: bytes | None = ...,
+                 modelName: str | None = ...) -> None: ...
 
 
 class E2EEPublicKeyRegistration(_message.Message):
-    __slots__ = ("rotationExponent", "encryptedUserSecrets", "publicKeyIdList", "pairingDate")
+    __slots__ = ("encryptedUserSecrets", "pairingDate", "publicKeyIdList", "rotationExponent")
     ROTATIONEXPONENT_FIELD_NUMBER: _ClassVar[int]
     ENCRYPTEDUSERSECRETS_FIELD_NUMBER: _ClassVar[int]
     PUBLICKEYIDLIST_FIELD_NUMBER: _ClassVar[int]
@@ -544,17 +570,17 @@ class E2EEPublicKeyRegistration(_message.Message):
     publicKeyIdList: PublicKeyIdList
     pairingDate: int
 
-    def __init__(self, rotationExponent: _Optional[int] = ...,
-                 encryptedUserSecrets: _Optional[_Union[EncryptedUserSecrets, _Mapping]] = ...,
-                 publicKeyIdList: _Optional[_Union[PublicKeyIdList, _Mapping]] = ...,
-                 pairingDate: _Optional[int] = ...) -> None: ...
+    def __init__(self, rotationExponent: int | None = ...,
+                 encryptedUserSecrets: EncryptedUserSecrets | _Mapping | None = ...,
+                 publicKeyIdList: PublicKeyIdList | _Mapping | None = ...,
+                 pairingDate: int | None = ...) -> None: ...
 
 
 class PublicKeyIdList(_message.Message):
     __slots__ = ("publicKeyIdInfo",)
 
     class PublicKeyIdInfo(_message.Message):
-        __slots__ = ("timestamp", "publicKeyId", "trackableComponent")
+        __slots__ = ("publicKeyId", "timestamp", "trackableComponent")
         TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
         PUBLICKEYID_FIELD_NUMBER: _ClassVar[int]
         TRACKABLECOMPONENT_FIELD_NUMBER: _ClassVar[int]
@@ -562,15 +588,14 @@ class PublicKeyIdList(_message.Message):
         publicKeyId: TruncatedEID
         trackableComponent: int
 
-        def __init__(self, timestamp: _Optional[_Union[_common_pb2.Time, _Mapping]] = ...,
-                     publicKeyId: _Optional[_Union[TruncatedEID, _Mapping]] = ...,
-                     trackableComponent: _Optional[int] = ...) -> None: ...
+        def __init__(self, timestamp: _common_pb2.Time | _Mapping | None = ...,
+                     publicKeyId: TruncatedEID | _Mapping | None = ...,
+                     trackableComponent: int | None = ...) -> None: ...
 
     PUBLICKEYIDINFO_FIELD_NUMBER: _ClassVar[int]
     publicKeyIdInfo: _containers.RepeatedCompositeFieldContainer[PublicKeyIdList.PublicKeyIdInfo]
 
-    def __init__(self, publicKeyIdInfo: _Optional[
-        _Iterable[_Union[PublicKeyIdList.PublicKeyIdInfo, _Mapping]]] = ...) -> None: ...
+    def __init__(self, publicKeyIdInfo: _Iterable[PublicKeyIdList.PublicKeyIdInfo | _Mapping] | None = ...) -> None: ...
 
 
 class TruncatedEID(_message.Message):
@@ -578,7 +603,7 @@ class TruncatedEID(_message.Message):
     TRUNCATEDEID_FIELD_NUMBER: _ClassVar[int]
     truncatedEid: bytes
 
-    def __init__(self, truncatedEid: _Optional[bytes] = ...) -> None: ...
+    def __init__(self, truncatedEid: bytes | None = ...) -> None: ...
 
 
 class UploadPrecomputedPublicKeyIdsRequest(_message.Message):
@@ -593,19 +618,18 @@ class UploadPrecomputedPublicKeyIdsRequest(_message.Message):
         clientList: PublicKeyIdList
         pairDate: int
 
-        def __init__(self, canonicId: _Optional[_Union[CanonicId, _Mapping]] = ...,
-                     clientList: _Optional[_Union[PublicKeyIdList, _Mapping]] = ...,
-                     pairDate: _Optional[int] = ...) -> None: ...
+        def __init__(self, canonicId: CanonicId | _Mapping | None = ...,
+                     clientList: PublicKeyIdList | _Mapping | None = ...,
+                     pairDate: int | None = ...) -> None: ...
 
     DEVICEEIDS_FIELD_NUMBER: _ClassVar[int]
     deviceEids: _containers.RepeatedCompositeFieldContainer[UploadPrecomputedPublicKeyIdsRequest.DevicePublicKeyIds]
 
-    def __init__(self, deviceEids: _Optional[
-        _Iterable[_Union[UploadPrecomputedPublicKeyIdsRequest.DevicePublicKeyIds, _Mapping]]] = ...) -> None: ...
+    def __init__(self, deviceEids: _Iterable[UploadPrecomputedPublicKeyIdsRequest.DevicePublicKeyIds | _Mapping] | None = ...) -> None: ...
 
 
 class DeviceCapabilities(_message.Message):
-    __slots__ = ("isAdvertising", "capableComponents", "trackableComponents")
+    __slots__ = ("capableComponents", "isAdvertising", "trackableComponents")
     ISADVERTISING_FIELD_NUMBER: _ClassVar[int]
     CAPABLECOMPONENTS_FIELD_NUMBER: _ClassVar[int]
     TRACKABLECOMPONENTS_FIELD_NUMBER: _ClassVar[int]
@@ -613,12 +637,12 @@ class DeviceCapabilities(_message.Message):
     capableComponents: int
     trackableComponents: int
 
-    def __init__(self, isAdvertising: bool = ..., capableComponents: _Optional[int] = ...,
-                 trackableComponents: _Optional[int] = ...) -> None: ...
+    def __init__(self, isAdvertising: bool = ..., capableComponents: int | None = ...,
+                 trackableComponents: int | None = ...) -> None: ...
 
 
 class DeviceDescription(_message.Message):
-    __slots__ = ("userDefinedName", "deviceType", "deviceComponentsInformation")
+    __slots__ = ("deviceComponentsInformation", "deviceType", "userDefinedName")
     USERDEFINEDNAME_FIELD_NUMBER: _ClassVar[int]
     DEVICETYPE_FIELD_NUMBER: _ClassVar[int]
     DEVICECOMPONENTSINFORMATION_FIELD_NUMBER: _ClassVar[int]
@@ -626,9 +650,8 @@ class DeviceDescription(_message.Message):
     deviceType: SpotDeviceType
     deviceComponentsInformation: _containers.RepeatedCompositeFieldContainer[DeviceComponentInformation]
 
-    def __init__(self, userDefinedName: _Optional[str] = ..., deviceType: _Optional[_Union[SpotDeviceType, str]] = ...,
-                 deviceComponentsInformation: _Optional[
-                     _Iterable[_Union[DeviceComponentInformation, _Mapping]]] = ...) -> None: ...
+    def __init__(self, userDefinedName: str | None = ..., deviceType: SpotDeviceType | str | None = ...,
+                 deviceComponentsInformation: _Iterable[DeviceComponentInformation | _Mapping] | None = ...) -> None: ...
 
 
 class DeviceComponentInformation(_message.Message):
@@ -636,4 +659,4 @@ class DeviceComponentInformation(_message.Message):
     IMAGEURL_FIELD_NUMBER: _ClassVar[int]
     imageUrl: str
 
-    def __init__(self, imageUrl: _Optional[str] = ...) -> None: ...
+    def __init__(self, imageUrl: str | None = ...) -> None: ...

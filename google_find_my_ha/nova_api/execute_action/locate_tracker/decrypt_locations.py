@@ -9,7 +9,10 @@ import logging
 from typing import TypedDict
 
 from google_find_my_ha.fmdn_crypto.foreign_tracker_cryptor import decrypt
-from google_find_my_ha.key_backup.cloud_key_decryptor import decrypt_aes_gcm, decrypt_eik
+from google_find_my_ha.key_backup.cloud_key_decryptor import (
+    decrypt_aes_gcm,
+    decrypt_eik,
+)
 from google_find_my_ha.nova_api.execute_action.locate_tracker.decrypted_location import (
     WrappedLocation,
 )

@@ -1,10 +1,13 @@
 from google_find_my_ha.proto_decoders import (
     common_pb2,
+    decoder,
     device_update_pb2,
     location_reports_upload_pb2,
-    decoder,
 )
-from google_find_my_ha.proto_decoders.decoder import custom_message_formatter, get_canonic_ids
+from google_find_my_ha.proto_decoders.decoder import (
+    custom_message_formatter,
+    get_canonic_ids,
+)
 
 
 def test_parse_protobuf_roundtrips():

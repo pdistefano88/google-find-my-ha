@@ -6,6 +6,7 @@
 from google_find_my_ha.auth.token_retrieval import request_token
 from google_find_my_ha.auth.username_provider import get_username
 
+
 def get_spot_token(username):
     return request_token(username, "spot", True)
 

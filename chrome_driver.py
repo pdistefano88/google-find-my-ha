@@ -3,10 +3,12 @@
 #  Copyright © 2024 Leon Böttger. All rights reserved.
 #
 
-import undetected_chromedriver as uc
 import os
-import shutil
 import platform
+import shutil
+
+import undetected_chromedriver as uc
+
 
 def find_chrome():
     """Find Chrome executable using known paths and system commands."""

@@ -19,7 +19,7 @@ class FcmReceiver:
 
     def __new__(cls, *args, **kwargs):
         if cls._instance is None:
-            cls._instance = super(FcmReceiver, cls).__new__(cls)
+            cls._instance = super().__new__(cls)
         return cls._instance
 
     def __init__(self):
@@ -144,7 +144,7 @@ class FcmReceiver:
             except Exception as e:
                 await self.pc.stop()
                 logger.error(
-                    f"[FCMReceiver] Failed to register with FCM: {str(e)}. Retrying..."
+                    f"[FCMReceiver] Failed to register with FCM: {e!s}. Retrying..."
                 )
                 await asyncio.sleep(5)
 

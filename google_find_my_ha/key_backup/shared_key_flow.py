@@ -8,9 +8,11 @@ import json
 from selenium.webdriver.support import expected_conditions as ec
 from selenium.webdriver.support.ui import WebDriverWait
 
-from google_find_my_ha.key_backup.response_parser import get_fmdn_shared_key
-from google_find_my_ha.key_backup.shared_key_request import get_security_domain_request_url
 from chrome_driver import create_driver
+from google_find_my_ha.key_backup.response_parser import get_fmdn_shared_key
+from google_find_my_ha.key_backup.shared_key_request import (
+    get_security_domain_request_url,
+)
 
 
 def request_shared_key_flow() -> str | None:
