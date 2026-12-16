@@ -2,15 +2,47 @@ import asyncio
 import base64
 import binascii
 import logging
+import re
 
 from aiohttp import ClientSession
 from firebase_messaging import FcmPushClient, FcmRegisterConfig
+from firebase_messaging.proto.mcs_pb2 import DataMessageStanza
+from http_ece import ECEException  # type: ignore[import-untyped]
 
 from google_find_my_ha.auth.token_cache import get_cached_value, set_cached_value
 
 logger = logging.getLogger(__name__)
 
 ANDROID_CERT_SHA1 = "38918a453d07199354f8b19af05ec6562ced5788"
+
+
+class _FindHubPushClient(FcmPushClient):
+    def _app_data_by_key(
+        self, p: DataMessageStanza, key: str, do_not_raise: bool = False
+    ) -> str:
+        parameter = {"crypto-key": "dh", "encryption": "salt"}.get(key)
+        if parameter is None:
+            return super()._app_data_by_key(p, key, do_not_raise)
+
+        # firebase-messaging 0.4.5 slices off a fixed prefix and expects
+        # padded base64. Supply that format even if the wire header differs.
+        header = super()._app_data_by_key(p, key, do_not_raise=True)
+        for part in re.split(r"[,;]", header):
+            name, _, value = part.partition("=")
+            value = value.strip()
+            if name.strip().lower() == parameter and value:
+                padding = "=" * (-len(value) % 4)
+                return f"{parameter}={value}{padding}"
+
+        if do_not_raise:
+            return ""
+        raise ValueError(f"Missing {parameter} parameter in {key} header")
+
+    def _handle_data_message(self, msg: DataMessageStanza) -> None:
+        try:
+            super()._handle_data_message(msg)
+        except (ValueError, ECEException):
+            self._log_warn_with_limit("Skipping invalid encrypted Firebase message")
 
 
 class FcmReceiver:
@@ -41,7 +73,7 @@ class FcmReceiver:
         )
         self.credentials = get_cached_value("fcm_credentials")
         self.location_update_callbacks = []
-        self.pc = FcmPushClient(
+        self.pc = _FindHubPushClient(
             self._on_notification,
             self.fcm_config,
             self.credentials,
