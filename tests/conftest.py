@@ -21,13 +21,18 @@ def fake_firebase_module(monkeypatch):
     class FakeConfig:
         def __init__(self, **kwargs):
             self.kwargs = kwargs
+            self.bundle_id = kwargs["bundle_id"]
 
     class FakePushClient:
-        def __init__(self, on_notification, config, credentials, on_credentials_updated):
+        def __init__(
+            self, on_notification, config, credentials, on_credentials_updated, *,
+            http_client_session=None,
+        ):
             self.on_notification = on_notification
             self.config = config
             self.credentials = credentials
             self.on_credentials_updated = on_credentials_updated
+            self.http_client_session = http_client_session
             self.stopped = False
             self.started = False
             self.checkins = 0
@@ -35,6 +40,12 @@ def fake_firebase_module(monkeypatch):
 
         async def checkin_or_register(self):
             self.checkins += 1
+            if self.credentials is None:
+                self.credentials = {
+                    "gcm": {"android_id": "android"},
+                    "fcm": {"registration": {"token": "fcm-token"}},
+                }
+                self.on_credentials_updated(self.credentials)
             return "fcm-token"
 
         async def start(self):

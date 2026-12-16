@@ -6,7 +6,7 @@
 import gpsoauth
 
 from google_find_my_ha.auth.aas_token_retrieval import get_aas_token
-from google_find_my_ha.auth.fcm_receiver import FcmReceiver
+from google_find_my_ha.auth.fcm_receiver import ANDROID_CERT_SHA1, FcmReceiver
 
 
 def request_token(username: str, scope: str, play_services: bool=False) -> str:
@@ -18,7 +18,7 @@ def request_token(username: str, scope: str, play_services: bool=False) -> str:
         username, aas_token, android_id,
         service='oauth2:https://www.googleapis.com/auth/' + scope,
         app=request_app,
-        client_sig='38918a453d07199354f8b19af05ec6562ced5788')
+        client_sig=ANDROID_CERT_SHA1)
     token = auth_response['Auth']
 
     return token

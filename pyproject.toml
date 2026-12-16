@@ -30,6 +30,9 @@ dependencies = [
   "google-auth-oauthlib",
 ]
 
+[project.scripts]
+google-find-my-ha-auth = "google_find_my_ha.auth.authenticate:main"
+
 [project.optional-dependencies]
 dev = [
   "mypy>=1.18.0",

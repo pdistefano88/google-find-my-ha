@@ -9,6 +9,7 @@ import pytest
 from google_find_my_ha.auth import (
     aas_token_retrieval,
     adm_token_retrieval,
+    authenticate,
     spot_token_retrieval,
     token_cache,
     token_retrieval,
@@ -84,6 +85,68 @@ def test_get_aas_token_delegates_to_cache(monkeypatch):
     name, generator = aas_token_retrieval.get_aas_token()
     assert name == "aas_token"
     assert generator is aas_token_retrieval._generate_aas_token
+
+
+@pytest.mark.parametrize("existing", [False, True])
+@pytest.mark.parametrize("oauth_response", [{"Auth": "oauth"}, {"Error": "BadAuthentication"}])
+def test_authentication_saves_only_a_verified_token(
+    tmp_path, monkeypatch, reimport, fake_firebase_module, existing, oauth_response
+):
+    secrets_file = tmp_path / "secrets.json"
+    fcm_credentials = {
+        "gcm": {"android_id": "android"},
+        "fcm": {"registration": {"token": "fcm-token"}},
+    }
+    credentials = {"username": "user@example.com", "fcm_credentials": fcm_credentials}
+    if existing:
+        credentials["other_key"] = "preserve"
+        original = json.dumps({**credentials, "aas_token": "old-token"})
+        secrets_file.write_text(original)
+
+    monkeypatch.setenv("SECRETS_DIR", str(tmp_path))
+    fcm_receiver = reimport("google_find_my_ha.auth.fcm_receiver").FcmReceiver
+    monkeypatch.setattr(aas_token_retrieval, "FcmReceiver", fcm_receiver)
+    monkeypatch.setattr(token_retrieval, "FcmReceiver", fcm_receiver)
+    auth_flow = types.SimpleNamespace(request_oauth_account_token_flow=lambda: "account-token")
+    monkeypatch.setitem(sys.modules, "google_find_my_ha.auth.auth_flow", auth_flow)
+
+    def exchange_token(username, token, android_id):
+        assert username == ("user@example.com" if existing else "")
+        assert (token, android_id) == ("account-token", "android")
+        return {"Token": "new-token", "Email": "user@example.com"}
+
+    monkeypatch.setattr(
+        aas_token_retrieval.gpsoauth, "exchange_token", exchange_token
+    )
+
+    def assert_original_secrets():
+        if existing:
+            assert secrets_file.read_text() == original
+        else:
+            assert not secrets_file.exists()
+
+    def perform_oauth(username, token, android_id, **kwargs):
+        assert (username, token, android_id) == ("user@example.com", "new-token", "android")
+        assert_original_secrets()
+        return oauth_response
+
+    monkeypatch.setattr(token_retrieval.gpsoauth, "perform_oauth", perform_oauth)
+    if "Auth" in oauth_response:
+        authenticate.authenticate(secrets_file)
+        assert json.loads(secrets_file.read_text()) == {**credentials, "aas_token": "new-token"}
+    else:
+        with pytest.raises(RuntimeError, match="Google did not accept the new token"):
+            authenticate.authenticate(secrets_file)
+        assert_original_secrets()
+
+    if not existing:
+        receiver_client, registration_client = fake_firebase_module.created
+        assert receiver_client.credentials == fcm_credentials
+        assert registration_client.checkins == 1
+        assert not registration_client.started
+        assert registration_client.http_client_session.headers["X-Android-Package"] == (
+            "com.google.android.apps.adm"
+        )
 
 
 def test_adm_and_spot_tokens_delegate_with_expected_scopes(monkeypatch):

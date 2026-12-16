@@ -3,11 +3,14 @@ import base64
 import binascii
 import logging
 
+from aiohttp import ClientSession
 from firebase_messaging import FcmPushClient, FcmRegisterConfig
 
 from google_find_my_ha.auth.token_cache import get_cached_value, set_cached_value
 
 logger = logging.getLogger(__name__)
+
+ANDROID_CERT_SHA1 = "38918a453d07199354f8b19af05ec6562ced5788"
 
 
 class FcmReceiver:
@@ -29,7 +32,7 @@ class FcmReceiver:
         app_id = "1:289722593072:android:3cfcf5bc359f0308"
         api_key = "AIzaSyD_gko3P392v6how2H7UpdeXQ0v2HLettc"
         message_sender_id = "289722593072"
-        fcm_config = FcmRegisterConfig(
+        self.fcm_config = FcmRegisterConfig(
             project_id=project_id,
             app_id=app_id,
             api_key=api_key,
@@ -40,7 +43,7 @@ class FcmReceiver:
         self.location_update_callbacks = []
         self.pc = FcmPushClient(
             self._on_notification,
-            fcm_config,
+            self.fcm_config,
             self.credentials,
             self._on_credentials_updated,
         )
@@ -76,8 +79,26 @@ class FcmReceiver:
 
     def get_android_id(self):
         if self.credentials is None:
-            return asyncio.run(self._register_for_fcm_and_listen())
+            with asyncio.Runner(loop_factory=asyncio.new_event_loop) as runner:
+                runner.run(self._register_device())
         return self.credentials["gcm"]["android_id"]
+
+    async def _register_device(self):
+        # Firebase requires the Android app identity when creating an installation.
+        headers = {
+            "X-Android-Package": self.fcm_config.bundle_id,
+            "X-Android-Cert": ANDROID_CERT_SHA1,
+        }
+        async with ClientSession(headers=headers) as session:
+            registration_client = FcmPushClient(
+                self._on_notification,
+                self.fcm_config,
+                None,
+                self._on_credentials_updated,
+                http_client_session=session,
+            )
+            await registration_client.checkin_or_register()
+        self.pc.credentials = self.credentials
 
     # Define a callback function for handling notifications
     def _on_notification(self, obj, notification, data_message):

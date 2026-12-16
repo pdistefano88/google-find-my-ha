@@ -5,9 +5,22 @@ This is based on https://github.com/leonboe1/GoogleFindMyTools and https://githu
 With respect to the latter, I have done some refactoring, type hinting and removal of redundant code. Most importantly, 
 I provide a Dockerfile to run the app as a service. 
 
-----
-Describe how to get Auth
-----
+### Google authentication
+
+From this checkout on a computer with up-to-date Chrome, run:
+
+```sh
+uv run google-find-my-ha-auth
+```
+
+Press Enter when prompted and sign into Chrome with your Find Hub account. The command
+creates `secrets.json` in the current directory after Google accepts the token.
+Use `--secrets-dir /path/to/directory` to choose a different directory.
+
+To refresh a deployment, copy its existing `secrets.json` to that directory before
+running the command. This keeps its Firebase device registration and other saved keys.
+After the command succeeds, copy the file to the host path mounted at `/var/secrets.json`
+and restart the container.
 
 
 - MQTT_BROKER: MQTT broker host
